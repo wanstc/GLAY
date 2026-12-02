@@ -186,6 +186,7 @@ modalList.addEventListener('click', function (e) {
 
   votes[modal.dataset.nomination] = name;
   playVote();
+  voteConfetti(btn);
   saveVotes();
   dbSend(dbPath('nick'), 'PUT', currentNick);
   dbSend(dbPath('picks/' + modal.dataset.nomination), 'PUT', name);
@@ -911,3 +912,36 @@ document.getElementById('ceremonyStart').addEventListener('click', function () {
       alert('Не удалось загрузить голоса');
     });
 });
+
+function voteConfetti(origin) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const rect = origin.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const colors = ['#ffc93c', '#ff5a1f', '#d9261c', '#2cff8a', '#3bb7ff', '#ff5ad9', '#ffffff'];
+
+  const layer = document.createElement('div');
+  layer.className = 'fx-layer';
+  document.body.appendChild(layer);
+
+  for (let i = 0; i < 44; i++) {
+    const p = document.createElement('i');
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 90 + Math.random() * 170;
+
+    p.className = 'burst';
+    p.style.left = cx + 'px';
+    p.style.top = cy + 'px';
+    p.style.background = colors[i % colors.length];
+    p.style.width = 6 + Math.random() * 6 + 'px';
+    p.style.height = 8 + Math.random() * 8 + 'px';
+    p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    p.style.setProperty('--dy', Math.sin(angle) * dist - 60 + 'px');
+    p.style.setProperty('--rot', (Math.random() * 900 - 450) + 'deg');
+    p.style.animationDuration = 0.9 + Math.random() * 0.7 + 's';
+    layer.appendChild(p);
+  }
+
+  setTimeout(function () { layer.remove(); }, 1800);
+}

@@ -2173,3 +2173,23 @@ html {
 @keyframes confetti-fall {
   to { transform: translate(var(--dx), 110vh) rotate(720deg); }
 }
+
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 450;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.burst {
+  position: absolute;
+  border-radius: 2px;
+  animation: burst-out ease-out forwards;
+}
+
+@keyframes burst-out {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 120px)) rotate(var(--rot)); opacity: 0; }
+}
