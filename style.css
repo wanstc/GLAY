@@ -2193,3 +2193,18 @@ html {
   70% { opacity: 1; }
   100% { transform: translate(var(--dx), calc(var(--dy) + 120px)) rotate(var(--rot)); opacity: 0; }
 }
+
+.modal-candidates .avatar[alt="Денис"] {
+  transform: scale(1.3);
+  transform-origin: 50% 100%;
+}
+
+.modal-candidates .avatar[alt="Артем"] {
+  transform: scale(1.2);
+  transform-origin: 50% 100%;
+}
+
+.modal-candidates .avatar[alt="Кенг"] {
+  transform: scale(1.45);
+  transform-origin: 50% 100%;
+}
