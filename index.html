@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLAY Awards</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="loader" id="loader">
+  <p class="loader-label">Генеральный спонсор премии</p>
+  <div class="loader-crown">♛</div>
+  <div class="loader-brand"><span class="zlot">ZLOT</span><span class="bet">BET</span></div>
+  <p class="loader-slogan">Ставки. Больше, чем игра.</p>
+  <div class="loader-bar"><span></span></div>
+  <p class="loader-note">Реклама</p>
+</div>
+<div class="garland" id="garland"></div>
+<div class="snow" id="snow"></div>
+<nav class="topnav" id="topnav">
+  <a href="#top">О премии</a>
+  <a href="#nominations">Номинации</a>
+  <a href="#faq">Вопрос-ответ</a>
+</nav>
+
+  <header class="hero">
+  <p class="hero-top">Ежегодная премия</p>
+  <h1 class="logo">GLAY</h1>
+  <p class="decode">Gay Legends Award of the Year</p>
+  <p class="hero-text">
+    GLAY — Gay Legends Award of the Year.
+Ежегодная церемония вручения наград за выдающиеся заслуги перед чатом и нашими барнями. Премия, которая определит, кто и за какие заслуги стал лучшим геем в году. Всем удачи!
+  </p>
+
+  <div class="timer">
+    <div class="timer-box"><span id="days">00</span><small>дней</small></div>
+    <div class="timer-box"><span id="hours">00</span><small>часов</small></div>
+    <div class="timer-box"><span id="minutes">00</span><small>минут</small></div>
+  </div>
+
+  <a href="#nominations" class="btn">Проголосовать</a>
+</header>
+<svg class="tree tree-left" viewBox="0 0 200 340" aria-hidden="true">
+  <defs>
+    <linearGradient id="needles" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#082c17"/>
+      <stop offset="0.5" stop-color="#1f7a43"/>
+      <stop offset="1" stop-color="#082c17"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="88" y="300" width="24" height="38" fill="#4a2c14"/>
+
+  <path class="tree-layer" d="M100 170 L136 225 L127 223 L160 268 L149 265 L188 305 L162 297 L100 312 L38 297 L12 305 L51 265 L40 268 L73 223 L64 225 Z"/>
+  <path class="tree-layer" d="M100 120 L132 170 L124 168 L152 208 L142 205 L172 245 L152 238 L100 252 L48 238 L28 245 L58 205 L48 208 L76 168 L68 170 Z"/>
+  <path class="tree-layer" d="M100 70 L128 115 L121 113 L144 150 L135 147 L158 180 L142 174 L100 186 L58 174 L42 180 L65 147 L56 150 L79 113 L72 115 Z"/>
+  <path class="tree-layer" d="M100 25 L122 70 L116 68 L132 100 L124 97 L140 125 L128 120 L100 130 L72 120 L60 125 L76 97 L68 100 L84 68 L78 70 Z"/>
+
+  <path class="tree-wire" d="M72 96 Q100 122 128 96"/>
+  <path class="tree-wire" d="M58 150 Q100 182 142 150"/>
+  <path class="tree-wire" d="M45 210 Q100 248 155 210"/>
+  <path class="tree-wire" d="M42 268 Q100 308 158 268"/>
+
+  <circle class="ball" cx="60" cy="131" r="6" fill="#d9261c"/>
+  <circle class="ball" cx="140" cy="131" r="6" fill="#ffc93c"/>
+  <circle class="ball" cx="42" cy="187" r="6" fill="#3bb7ff"/>
+  <circle class="ball" cx="158" cy="187" r="6" fill="#d9261c"/>
+  <circle class="ball" cx="28" cy="252" r="6.5" fill="#ffc93c"/>
+  <circle class="ball" cx="172" cy="252" r="6.5" fill="#ff5ad9"/>
+  <circle class="ball" cx="12" cy="312" r="7" fill="#d9261c"/>
+  <circle class="ball" cx="188" cy="312" r="7" fill="#3bb7ff"/>
+
+  <polygon class="tree-star" points="100,2 106,20 125,20 110,31 116,50 100,39 84,50 90,31 75,20 94,20"/>
+</svg>
+<div class="tinsel"></div>
+
+  <main>
+<section class="sponsor">
+  <p class="sponsor-label">Генеральный спонсор премии</p>
+  <div class="sponsor-banner">
+<img src="photos/zlotbet.jpg" alt="ZLOTBET — генеральный спонсор премии GLAY" loading="lazy">
+  </div>
+  <p class="sponsor-note">Реклама</p>
+</section>
+    <section id="nominations">
+  <h2>Номинации</h2>
+  <p class="section-sub">Какой гей сегодня заслужил большего брозер решать тебе</p>
+<div class="progress">
+  <span id="progressText"></span>
+  <div class="progress-bar"><i id="progressFill"></i></div>
+</div>
+  <div class="cards">
+
+    <article class="card" data-nomination="gay">
+      <h3>Гей года</h3>
+      <p>Главный титул вечера. Достаётся тому, кто был самым бравым барнем и геем на протяжении года</p>
+ <ul class="candidates">
+    <li class="candidate">
+      <span class="candidate-name">Вешка</span>
+      <span class="votes">0</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Влад</span>
+      <span class="votes">0</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Хамза</span>
+      <span class="votes">0</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Альберт</span>
+      <span class="votes">0</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Денис</span>
+      <span class="votes">0</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Темплар</span>
+      <span class="votes">0</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Кенг</span>
+      <span class="votes">0</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Артем</span>
+      <span class="votes">0</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Франклин</span>
+      <span class="votes">0</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Сергей</span>
+      <span class="votes">0</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+  </ul>
+<button class="btn open-btn">Проголосовать</button>
+    </article>
+
+<article class="card" data-nomination="woman">
+  <h3>Женщина года</h3>
+    <p>Зе бест вуменша года (Франклин я знаю, что ты выберешь ничку)</p>
+  <ul class="candidates">
+    <li class="candidate">
+      <span class="candidate-name">Валерия</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Ралина</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Маура</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Ася</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Чечня</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Ничка</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+  </ul>
+  <button class="btn open-btn">Проголосовать</button>
+    </article>
+
+    <article class="card" data-nomination="breakthrough">
+      <h3>Прорыв года</h3>
+      <p>Барень, который поднялся из грязи в князи</p>
+    <ul class="candidates">
+    <li class="candidate">
+      <span class="candidate-name">Генри</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Маура</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Вилскер</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Ася</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Ройм</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+  </ul>
+  <button class="btn open-btn">Проголосовать</button>
+    </article>
+
+
+    <article class="card" data-nomination="meme">
+      <h3>Мем года</h3>
+      <p>Кто у нас там выдавал больше всех порции смехуятинки</p>
+     <ul class="candidates">
+    <li class="candidate">
+      <span class="candidate-name">Кенг</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Франклин</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Денис</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Левак</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Роман Казагулов</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Хамза</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate">
+      <span class="candidate-name">Вешка</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+  </ul>
+  <button class="btn open-btn">Проголосовать</button>
+    </article>
+
+
+    <article class="card" data-nomination="zavoz">
+      <h3>Завоз года</h3>
+      <p>ZOVOZ</p>
+     <ul class="candidates">
+    <li class="candidate" data-link="https://t.me/c/2590626965/557050">
+      <span class="candidate-name">ЭТО С ПАПОЙ</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate" data-link="https://t.me/c/2590626965/793850">
+      <span class="candidate-name">Поздравление Влада Маврина с днём рождения</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate" data-link="https://t.me/c/2590626965/826100">
+      <span class="candidate-name">Видос Хамзы</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate" data-link="https://www.tiktok.com/@kazagulov552/video/7706241027060878612">
+      <span class="candidate-name">Видео Казагулятины с вип казахами</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+  </ul>
+  <button class="btn open-btn">Проголосовать</button>
+    </article>
+
+    <article class="card" data-nomination="project">
+      <h3>Проект года</h3>
+      <p>Тут без комментариев, выбирайте самый понравившийся для вас гейский проджект</p>
+     <ul class="candidates">
+    <li class="candidate">
+      <span class="candidate-name">Школа секса</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate" data-link="https://open.spotify.com/artist/2JiDzjkzgAj0PpJYtluUkV?si=oNrkzrHCRW-6U3wMnr0-BQ">
+      <span class="candidate-name">PartySson'ы</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate" data-link="https://t.me/armanmatch/6793">
+      <span class="candidate-name">BRATLEND</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+    <li class="candidate" data-link="https://t.me/nulls23/37">
+      <span class="candidate-name">турик по бравлу</span>
+      <button class="vote-btn">Голосовать</button>
+    </li>
+  </ul>
+  <button class="btn open-btn">Проголосовать</button>
+    </article>
+
+  </div>
+<div class="cards-extra">
+
+  <article class="card" data-nomination="donkey">
+    <svg class="statue" viewBox="0 0 120 140" aria-hidden="true">
+      <defs>
+        <linearGradient id="goldDonkey" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe58a"/>
+          <stop offset="0.5" stop-color="#e8b032"/>
+          <stop offset="1" stop-color="#9a6a0c"/>
+        </linearGradient>
+      </defs>
+      <rect x="28" y="126" width="64" height="11" rx="3" fill="url(#goldDonkey)" stroke="#6b4a00" stroke-width="1.5"/>
+      <rect x="42" y="114" width="36" height="13" rx="2" fill="url(#goldDonkey)" stroke="#6b4a00" stroke-width="1.5"/>
+      <ellipse cx="38" cy="30" rx="9" ry="27" transform="rotate(-16 38 30)" fill="url(#goldDonkey)" stroke="#6b4a00" stroke-width="2"/>
+      <ellipse cx="82" cy="30" rx="9" ry="27" transform="rotate(16 82 30)" fill="url(#goldDonkey)" stroke="#6b4a00" stroke-width="2"/>
+      <ellipse cx="38" cy="32" rx="4" ry="19" transform="rotate(-16 38 32)" fill="#c58a1a"/>
+      <ellipse cx="82" cy="32" rx="4" ry="19" transform="rotate(16 82 32)" fill="#c58a1a"/>
+      <ellipse cx="60" cy="68" rx="28" ry="32" fill="url(#goldDonkey)" stroke="#6b4a00" stroke-width="2"/>
+      <path d="M46 44 Q60 28 74 44 Q60 40 46 44 Z" fill="#8a5a08" stroke="#6b4a00" stroke-width="1.5"/>
+      <ellipse cx="60" cy="96" rx="21" ry="17" fill="#ffe9a8" stroke="#6b4a00" stroke-width="2"/>
+      <circle cx="48" cy="64" r="8" fill="#fff" stroke="#6b4a00" stroke-width="1.5"/>
+      <circle cx="72" cy="64" r="8" fill="#fff" stroke="#6b4a00" stroke-width="1.5"/>
+      <circle cx="45" cy="66" r="3.5" fill="#222"/>
+      <circle cx="75" cy="62" r="3.5" fill="#222"/>
+      <ellipse cx="52" cy="89" rx="3" ry="4" fill="#6b4a00"/>
+      <ellipse cx="68" cy="89" rx="3" ry="4" fill="#6b4a00"/>
+      <rect x="54.5" y="104" width="5.5" height="9" rx="1" fill="#fff" stroke="#6b4a00" stroke-width="1"/>
+      <rect x="60" y="104" width="5.5" height="9" rx="1" fill="#fff" stroke="#6b4a00" stroke-width="1"/>
+      <path d="M46 100 Q60 108 74 100" fill="none" stroke="#6b4a00" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <h3>Ишак года</h3>
+    <p>Особая награда для главного мастера сомнительных решений, нелепых поступков и легендарного тупняка. Человек, который в течение года неоднократно заставлял окружающих задаваться вопросом: «Как вообще до такого можно было додуматься?»<p>
+    <ul class="candidates">
+      <li class="candidate">
+        <span class="candidate-name">Вешка</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Влад</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Кенг</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Олег</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Денис</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Альберт</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Иван</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Роман Казагулов</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Франклин</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Левак</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+    </ul>
+    <button class="btn open-btn">Проголосовать</button>
+  </article>
+
+  <article class="card" data-nomination="football">
+    <svg class="statue" viewBox="0 0 120 140" aria-hidden="true">
+      <defs>
+        <radialGradient id="goldBall" cx="35%" cy="30%" r="75%">
+          <stop offset="0" stop-color="#fff1b0"/>
+          <stop offset="0.45" stop-color="#f1c232"/>
+          <stop offset="1" stop-color="#a8720a"/>
+        </radialGradient>
+        <linearGradient id="goldBase" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe58a"/>
+          <stop offset="1" stop-color="#9a6a0c"/>
+        </linearGradient>
+        <clipPath id="ballClip"><circle cx="60" cy="62" r="40"/></clipPath>
+        <polygon id="pent" points="0,-12 11.41,-3.71 7.05,9.71 -7.05,9.71 -11.41,-3.71"/>
+      </defs>
+      <path d="M38 124 L44 106 L76 106 L82 124 Z" fill="url(#goldBase)" stroke="#6b4a00" stroke-width="1.5"/>
+      <rect x="30" y="124" width="60" height="10" rx="3" fill="url(#goldBase)" stroke="#6b4a00" stroke-width="1.5"/>
+      <circle cx="60" cy="62" r="40" fill="url(#goldBall)"/>
+      <g clip-path="url(#ballClip)" fill="#5b3a05" stroke="#3b2503" stroke-width="1.5" stroke-linejoin="round">
+        <use href="#pent" transform="translate(60 62) scale(1.15)"/>
+        <use href="#pent" transform="translate(60 22) rotate(180)"/>
+        <use href="#pent" transform="translate(98.04 49.64) rotate(252)"/>
+        <use href="#pent" transform="translate(83.5 94.4) rotate(324)"/>
+        <use href="#pent" transform="translate(36.5 94.4) rotate(36)"/>
+        <use href="#pent" transform="translate(21.96 49.64) rotate(108)"/>
+        <path fill="none" d="M60 48.2 V34 M73.13 57.74 L86.63 53.35 M68.11 73.16 L76.46 84.65 M51.89 73.16 L43.54 84.65 M46.87 57.74 L33.37 53.35"/>
+      </g>
+      <circle cx="60" cy="62" r="40" fill="none" stroke="#6b4a00" stroke-width="2"/>
+      <ellipse cx="44" cy="40" rx="9" ry="5" transform="rotate(-35 44 40)" fill="#fff" opacity="0.5"/>
+    </svg>
+    <h3>Гейболист года</h3>
+    <p>Самый главный дрочер на гейбол в чате</p>
+    <ul class="candidates">
+      <li class="candidate">
+        <span class="candidate-name">Влад</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Вешка</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Денис</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Франклин</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Темплар</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Артем</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Альберт</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Роман Казагулов</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Хамза</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Левак</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+      <li class="candidate">
+        <span class="candidate-name">Алексей</span>
+        <button class="vote-btn">Голосовать</button>
+      </li>
+    </ul>
+    <button class="btn open-btn">Проголосовать</button>
+  </article>
+<section id="faq">
+  <h2>Вопрос-ответ</h2>
+
+  <details class="faq-item">
+    <summary>Кто может голосовать?</summary>
+    <p>Любой, у кого есть ник и PIN. В каждой номинации можно отдать только один голос.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>Можно ли поменять свой выбор?</summary>
+    <p>Да. Пока голосование открыто, в окне номинации есть кнопка «Отменить выбор». Нажал, выбрал заново.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>Кто увидит, за кого я проголосовал?</summary>
+    <p>Другие участники не увидят. Но судья видит всё, так что нажимай кнопки с умом.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>Что получит победитель?</summary>
+    <p>Вечную славу, золотую статуэтку, порванную тузяру и почет среди геев.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>Я забыл свой PIN. Что делать?</summary>
+    <p>Написать судье. Он сбросит ник, и ты зайдёшь заново с новым PIN.</p>
+  </details>
+
+  <details class="faq-item">
+    <summary>Куда жаловаться на результаты?</summary>
+    <p>Жалобы принимаются только в письменном виде и сжигаются. Решение судьи окончательное.</p>
+  </details>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-logo">GLAY</div>
+  <p class="footer-line">Gay Legends Award of the Year · 2026</p>
+  <p class="footer-sponsor">Генеральный спонсор — ZLOTBET</p>
+  <p class="footer-copy">© 2026 GLAY Awards. Сделано барнями для барней.</p>
+</footer>
+
+<div class="login" id="login">
+  <div class="login-box">
+    <h2>Кто ты, воин?</h2>
+    <p class="login-text">Введи свой ник, чтобы голосовать</p>
+    <input type="text" id="nickInput" maxlength="20" placeholder="Твой ник">
+<input type="password" id="pinInput" inputmode="numeric" maxlength="4" placeholder="PIN из 4 цифр">
+<p class="login-text">Если ник уже занят, введи его PIN. Не используй PIN от телефона или банка.</p>
+    <button class="btn login-btn" id="nickBtn">Войти</button>
+    <p class="login-error" id="nickError"></p>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-window">
+    <header class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <p class="modal-sub">Выбирай с умом ёпта</p>
+<button class="cancel-btn" id="cancelBtn">Отменить выбор</button>
+      <button class="modal-close" id="modalClose">✕</button>
+    </header>
+    <ul class="modal-candidates" id="modalList"></ul>
+  </div>
+</div>
+
+<div class="admin" id="admin">
+  <div class="admin-window">
+    <button class="modal-close" id="adminClose">✕</button>
+    <h3>Панель судьи</h3>
+    <p class="modal-sub" id="adminInfo"></p>
+    <div class="admin-table-wrap" id="adminTable"></div>
+  </div>
+</div>
+  <script src="script.js"></script>
+</body>
+</html>
+
