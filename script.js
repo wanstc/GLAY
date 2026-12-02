@@ -746,3 +746,168 @@ document.querySelectorAll(
   link.appendChild(label);
   li.insertBefore(link, li.querySelector('.vote-btn'));
 });
+
+const cerEl = document.getElementById('ceremony');
+const cerKicker = document.getElementById('cerKicker');
+const cerTitle = document.getElementById('cerTitle');
+const cerSub = document.getElementById('cerSub');
+const cerWinner = document.getElementById('cerWinner');
+const cerNext = document.getElementById('cerNext');
+
+let cerData = {};
+let cerIndex = 0;
+let cerPhase = 'intro';
+let cerTimer = null;
+
+function tallyNomination(key) {
+  const counts = {};
+  let total = 0;
+
+  Object.keys(cerData).forEach(function (id) {
+    const pick = cerData[id] && cerData[id].picks && cerData[id].picks[key];
+    if (pick) {
+      counts[pick] = (counts[pick] || 0) + 1;
+      total++;
+    }
+  });
+
+  const values = Object.keys(counts).map(function (n) { return counts[n]; });
+  const max = Math.max.apply(null, values.concat([0]));
+  const winners = Object.keys(counts).filter(function (n) { return counts[n] === max; });
+
+  return { total: total, max: max, winners: winners };
+}
+
+function cerConfetti() {
+  const colors = ['#ffc93c', '#ff5a1f', '#d9261c', '#2cff8a', '#3bb7ff', '#ff5ad9', '#ffffff'];
+
+  for (let i = 0; i < 140; i++) {
+    const p = document.createElement('i');
+    p.className = 'confetti';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.background = colors[i % colors.length];
+    p.style.width = 6 + Math.random() * 6 + 'px';
+    p.style.height = 10 + Math.random() * 8 + 'px';
+    p.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+    p.style.animationDuration = 2.5 + Math.random() * 2.5 + 's';
+    p.style.animationDelay = Math.random() * 0.6 + 's';
+    cerEl.appendChild(p);
+    setTimeout(function () { p.remove(); }, 6500);
+  }
+}
+
+function cerShowIntro() {
+  const keys = Object.keys(NOMINATIONS);
+  const key = keys[cerIndex];
+
+  cerPhase = 'intro';
+  cerKicker.textContent = 'Номинация ' + (cerIndex + 1) + ' из ' + keys.length;
+  cerTitle.textContent = NOMINATIONS[key];
+  cerSub.textContent = 'Победитель определён. Готовы узнать?';
+  cerWinner.className = 'cer-winner';
+  cerWinner.replaceChildren();
+  cerNext.textContent = 'Объявить победителя';
+  cerNext.disabled = false;
+}
+
+function cerDrum() {
+  cerPhase = 'drum';
+  cerNext.disabled = true;
+  cerSub.textContent = 'Барабанная дробь...';
+
+  if (typeof tone === 'function') {
+    for (let i = 0; i < 26; i++) {
+      tone(120 + i * 6, i * 0.1, 0.09, 'triangle', 0.08 + i * 0.004);
+    }
+  }
+
+  cerTimer = setTimeout(cerReveal, 2800);
+}
+
+function cerReveal() {
+  const keys = Object.keys(NOMINATIONS);
+  const r = tallyNomination(keys[cerIndex]);
+
+  cerPhase = 'reveal';
+  cerWinner.className = 'cer-winner';
+  cerWinner.replaceChildren();
+
+  if (r.total === 0) {
+    cerSub.textContent = 'В этой номинации никто не голосовал';
+  } else {
+    cerSub.textContent = r.winners.length > 1 ? 'Ничья! Побеждают сразу несколько' : 'И победитель...';
+
+    r.winners.forEach(function (name) {
+      const box = document.createElement('div');
+      box.className = 'cer-person';
+
+      if (PHOTOS[name]) {
+        const img = document.createElement('img');
+        img.className = 'cer-photo';
+        img.src = PHOTOS[name];
+        img.alt = name;
+        img.addEventListener('error', function () { img.remove(); });
+        box.appendChild(img);
+      }
+
+      const nm = document.createElement('div');
+      nm.className = 'cer-name';
+      nm.textContent = name;
+      box.appendChild(nm);
+
+      cerWinner.appendChild(box);
+    });
+
+    const votesLine = document.createElement('p');
+    votesLine.className = 'cer-votes';
+    votesLine.textContent = 'Голосов: ' + r.max + ' из ' + r.total;
+    cerWinner.appendChild(votesLine);
+
+    cerWinner.classList.add('show');
+    cerConfetti();
+
+    if (typeof tone === 'function') {
+      [523, 659, 784, 1047, 1319].forEach(function (f, i) {
+        tone(f, i * 0.1, 0.7, 'triangle', 0.14);
+      });
+    }
+  }
+
+  cerNext.disabled = false;
+  cerNext.textContent = cerIndex === keys.length - 1 ? 'Завершить церемонию' : 'Следующая номинация';
+}
+
+function closeCeremony() {
+  clearTimeout(cerTimer);
+  cerEl.classList.remove('open');
+  cerEl.querySelectorAll('.confetti').forEach(function (c) { c.remove(); });
+}
+
+cerNext.addEventListener('click', function () {
+  if (cerPhase === 'intro') {
+    cerDrum();
+  } else if (cerPhase === 'reveal') {
+    if (cerIndex >= Object.keys(NOMINATIONS).length - 1) {
+      closeCeremony();
+      return;
+    }
+    cerIndex++;
+    cerShowIntro();
+  }
+});
+
+document.getElementById('cerClose').addEventListener('click', closeCeremony);
+
+document.getElementById('ceremonyStart').addEventListener('click', function () {
+  fetch(DB_URL + '/votes.json')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      cerData = data || {};
+      cerIndex = 0;
+      cerShowIntro();
+      cerEl.classList.add('open');
+    })
+    .catch(function () {
+      alert('Не удалось загрузить голоса');
+    });
+});
