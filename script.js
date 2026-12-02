@@ -175,14 +175,15 @@ function refreshModal() {
     }
   });
 }
-modalList.addEventListener('click', function (e) {
+modalList.addEventListener('click', async function (e) {
   const btn = e.target.closest('.vote-btn');
   if (!btn || btn.disabled) return;
   if (votingClosed()) { refreshModal(); return; }
 
   const name = btn.closest('.candidate').querySelector('.candidate-name').textContent;
 
-  if (!confirm('Голосуешь за «' + name + '»?')) return;
+  if (!(await askConfirm(name))) return;
+  if (votingClosed()) { refreshModal(); return; }
 
   votes[modal.dataset.nomination] = name;
   playVote();
@@ -944,4 +945,40 @@ function voteConfetti(origin) {
   }
 
   setTimeout(function () { layer.remove(); }, 1800);
+}
+
+const confirmEl = document.getElementById('confirm');
+const confirmName = document.getElementById('confirmName');
+const confirmYes = document.getElementById('confirmYes');
+const confirmNo = document.getElementById('confirmNo');
+
+function askConfirm(name) {
+  return new Promise(function (resolve) {
+    confirmName.textContent = name;
+    confirmEl.classList.add('open');
+
+    function finish(answer) {
+      confirmEl.classList.remove('open');
+      confirmYes.removeEventListener('click', onYes);
+      confirmNo.removeEventListener('click', onNo);
+      confirmEl.removeEventListener('click', onBackdrop);
+      window.removeEventListener('keydown', onKey, true);
+      resolve(answer);
+    }
+
+    function onYes() { finish(true); }
+    function onNo() { finish(false); }
+    function onBackdrop(e) { if (e.target === confirmEl) finish(false); }
+    function onKey(e) {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        finish(false);
+      }
+    }
+
+    confirmYes.addEventListener('click', onYes);
+    confirmNo.addEventListener('click', onNo);
+    confirmEl.addEventListener('click', onBackdrop);
+    window.addEventListener('keydown', onKey, true);
+  });
 }
